@@ -12,7 +12,7 @@ const skills = [
   "React"
 ];
 
-const projects = [
+const personalProjects = [
   {
     name: "BrandGuard AI",
     description: "AI-based brand governance project.",
@@ -30,11 +30,21 @@ const projects = [
     description: "Financial assistant prototype for small businesses.",
     technologies: "HTML, CSS, JavaScript",
     link: "https://ranjanathangavel66-ship-it.github.io/SmartSpend-AI/"
+  }
+];
+
+const companyProjects = [
+  {
+    name: "Project 1 – Portfolio Website",
+    description:
+      "A personal portfolio website showcasing my profile, technical skills and projects.",
+    technologies: "React, JavaScript, CSS",
+    link: "https://ranjana-portfolio-coral.vercel.app/"
   },
   {
-    name: "ShopSphere",
+    name: "Project 2 – ShopSphere",
     description:
-      "A responsive e-commerce website with product browsing, search, cart, and wishlist features.",
+      "A responsive e-commerce website with product browsing, category filters, search, cart and wishlist features.",
     technologies: "HTML, CSS, JavaScript, DummyJSON API",
     link: "https://ranjanathangavel66-ship-it.github.io/ShopSphere/"
   }
@@ -109,7 +119,6 @@ function HomePage() {
         </p>
 
         <p>Graduation Year: 2029</p>
-
         <p>Career Interest: Semiconductor Engineering</p>
       </section>
 
@@ -124,10 +133,21 @@ function HomePage() {
       </section>
 
       <section id="projects">
-        <h1>My Projects</h1>
+        <h1>My Personal Projects</h1>
 
         <div className="cards">
-          {projects.map((project) => (
+          {personalProjects.map((project) => (
+            <ProjectCard key={project.name} project={project} />
+          ))}
+        </div>
+      </section>
+
+      <section id="company-projects">
+        <h1>AEX Xenora Technologies</h1>
+        <p>Internship – Assigned Projects</p>
+
+        <div className="cards">
+          {companyProjects.map((project) => (
             <ProjectCard key={project.name} project={project} />
           ))}
         </div>
@@ -168,7 +188,6 @@ function ContactPage() {
 
         <form onSubmit={handleSubmit}>
           <input type="text" placeholder="Your Name" required />
-
           <input type="email" placeholder="Your Email" required />
 
           <textarea
